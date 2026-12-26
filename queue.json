@@ -1,0 +1,335 @@
+{
+  "snapshot_at": "2026-12-11T07:00:00+05:30",
+  "counts": {
+    "review": 11,
+    "draft": 8,
+    "route": 2,
+    "follow_up": 3
+  },
+  "messages": [
+    {
+      "message_id": "m01",
+      "received": "2026-12-11T08:02:00+05:30",
+      "ticket": "SR-40112",
+      "action": "review",
+      "route": "Dispatch",
+      "priority": "normal",
+      "reason": "Check the live schedule. The snapshot gives no complete future visit window.",
+      "draft": null,
+      "evidence": null,
+      "related_message": null
+    },
+    {
+      "message_id": "m02",
+      "received": "2026-12-11T08:15:00+05:30",
+      "ticket": null,
+      "action": "review",
+      "route": "Returns & Refunds",
+      "priority": "normal",
+      "reason": "Check the order and refund ledger. The service export contains no payment status.",
+      "draft": null,
+      "evidence": null,
+      "related_message": null
+    },
+    {
+      "message_id": "m03",
+      "received": "2026-12-11T08:31:00+05:30",
+      "ticket": "SR-39877",
+      "action": "review",
+      "route": "Customer Escalations",
+      "priority": "high",
+      "reason": "Review the repeat repair or formal complaint, even if the service record is closed.",
+      "draft": null,
+      "evidence": null,
+      "related_message": null
+    },
+    {
+      "message_id": "m04",
+      "received": "2026-12-11T08:47:00+05:30",
+      "ticket": "SR-40130",
+      "action": "draft",
+      "route": "Service Desk",
+      "priority": "normal",
+      "reason": "Verify the sender owns this ticket and check the live record before using the draft.",
+      "draft": "Namaste, hamare service record mein abhi technician assign nahi hua hai aur visit ki tareekh darj nahi hai.",
+      "evidence": {
+        "exported_at": "2026-12-11T07:00:00+05:30",
+        "status": "unassigned"
+      },
+      "related_message": null
+    },
+    {
+      "message_id": "m05",
+      "received": "2026-12-11T09:05:00+05:30",
+      "ticket": "SR-40087",
+      "action": "draft",
+      "route": "Service Desk",
+      "priority": "normal",
+      "reason": "Verify the sender owns this ticket and check the live record before using the draft.",
+      "draft": "Hi, our service record shows your visit scheduled for 12 December 2026, between 14:00 and 17:00.",
+      "evidence": {
+        "exported_at": "2026-12-11T07:00:00+05:30",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00"
+      },
+      "related_message": null
+    },
+    {
+      "message_id": "m06",
+      "received": "2026-12-11T09:20:00+05:30",
+      "ticket": null,
+      "action": "route",
+      "route": "Accounts Payable",
+      "priority": "normal",
+      "reason": "Forward the supplier invoice reminder to Accounts Payable.",
+      "draft": null,
+      "evidence": null,
+      "related_message": null
+    },
+    {
+      "message_id": "m07",
+      "received": "2026-12-11T09:41:00+05:30",
+      "ticket": "SR-40112",
+      "action": "follow_up",
+      "route": "Dispatch",
+      "priority": "high",
+      "reason": "Review the earlier message and confirm the sender and thread before combining replies.",
+      "draft": null,
+      "evidence": null,
+      "related_message": "m01"
+    },
+    {
+      "message_id": "m08",
+      "received": "2026-12-11T10:02:00+05:30",
+      "ticket": "SR-40141",
+      "action": "review",
+      "route": "Privacy & Warranty",
+      "priority": "high",
+      "reason": "Identity data was mentioned. Review in the restricted inbox and use the approved document channel.",
+      "draft": null,
+      "evidence": null,
+      "related_message": null
+    },
+    {
+      "message_id": "m09",
+      "received": "2026-12-11T10:18:00+05:30",
+      "ticket": "SR-40155",
+      "action": "draft",
+      "route": "Service Desk",
+      "priority": "normal",
+      "reason": "Verify the sender owns this ticket and check the live record before using the draft.",
+      "draft": "Hi, our service record shows your visit scheduled for 15 December 2026, between 10:00 and 13:00.",
+      "evidence": {
+        "exported_at": "2026-12-11T07:00:00+05:30",
+        "status": "scheduled",
+        "visit_date": "2026-12-15",
+        "slot": "10:00-13:00"
+      },
+      "related_message": null
+    },
+    {
+      "message_id": "m10",
+      "received": "2026-12-11T10:33:00+05:30",
+      "ticket": "SR-40102",
+      "action": "draft",
+      "route": "Service Desk",
+      "priority": "normal",
+      "reason": "Verify the sender owns this ticket and check the live record before using the draft.",
+      "draft": "Hi, our service record shows that we're waiting for a part. A visit date hasn't been recorded yet.",
+      "evidence": {
+        "exported_at": "2026-12-11T07:00:00+05:30",
+        "status": "awaiting_part"
+      },
+      "related_message": null
+    },
+    {
+      "message_id": "m11",
+      "received": "2026-12-11T10:59:00+05:30",
+      "ticket": null,
+      "action": "review",
+      "route": "Product Safety",
+      "priority": "urgent",
+      "reason": "Review the reported hazard now and follow the product safety procedure.",
+      "draft": null,
+      "evidence": null,
+      "related_message": null
+    },
+    {
+      "message_id": "m12",
+      "received": "2026-12-11T11:14:00+05:30",
+      "ticket": "SR-40099",
+      "action": "draft",
+      "route": "Service Desk",
+      "priority": "normal",
+      "reason": "Verify the sender owns this ticket and check the live record before using the draft.",
+      "draft": "Hi, our service record shows your visit scheduled for 12 December 2026, between 10:00 and 13:00.",
+      "evidence": {
+        "exported_at": "2026-12-11T07:00:00+05:30",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "10:00-13:00"
+      },
+      "related_message": null
+    },
+    {
+      "message_id": "m13",
+      "received": "2026-12-11T11:40:00+05:30",
+      "ticket": "SR-40126",
+      "action": "review",
+      "route": "Dispatch",
+      "priority": "normal",
+      "reason": "Verify the requester and current booking before acting on the cancellation.",
+      "draft": null,
+      "evidence": null,
+      "related_message": null
+    },
+    {
+      "message_id": "m14",
+      "received": "2026-12-11T12:05:00+05:30",
+      "ticket": "SR-4011",
+      "action": "review",
+      "route": "Service Desk",
+      "priority": "normal",
+      "reason": "Verify one complete service ticket reference before looking up a status.",
+      "draft": null,
+      "evidence": null,
+      "related_message": null
+    },
+    {
+      "message_id": "m15",
+      "received": "2026-12-11T12:22:00+05:30",
+      "ticket": "SR-40112",
+      "action": "follow_up",
+      "route": "Dispatch",
+      "priority": "high",
+      "reason": "Review the earlier message and confirm the sender and thread before combining replies.",
+      "draft": null,
+      "evidence": null,
+      "related_message": "m01"
+    },
+    {
+      "message_id": "m16",
+      "received": "2026-12-11T12:48:00+05:30",
+      "ticket": null,
+      "action": "route",
+      "route": "Partnerships",
+      "priority": "normal",
+      "reason": "Route the vendor pitch outside the customer support queue.",
+      "draft": null,
+      "evidence": null,
+      "related_message": null
+    },
+    {
+      "message_id": "m17",
+      "received": "2026-12-11T13:10:00+05:30",
+      "ticket": "SR-40144",
+      "action": "draft",
+      "route": "Service Desk",
+      "priority": "normal",
+      "reason": "Verify the sender owns this ticket and check the live record before using the draft.",
+      "draft": "Hi, our service record shows your visit scheduled for 12 December 2026, between 14:00 and 17:00.",
+      "evidence": {
+        "exported_at": "2026-12-11T07:00:00+05:30",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00"
+      },
+      "related_message": null
+    },
+    {
+      "message_id": "m18",
+      "received": "2026-12-11T13:36:00+05:30",
+      "ticket": null,
+      "action": "review",
+      "route": "Returns & Refunds",
+      "priority": "normal",
+      "reason": "Check the order and refund ledger. The service export contains no payment status.",
+      "draft": null,
+      "evidence": null,
+      "related_message": null
+    },
+    {
+      "message_id": "m19",
+      "received": "2026-12-11T14:02:00+05:30",
+      "ticket": "SR-40118",
+      "action": "draft",
+      "route": "Service Desk",
+      "priority": "normal",
+      "reason": "Verify the sender owns this ticket and check the live record before using the draft.",
+      "draft": "Hi, our service record shows your visit scheduled for 13 December 2026, between 10:00 and 13:00.",
+      "evidence": {
+        "exported_at": "2026-12-11T07:00:00+05:30",
+        "status": "scheduled",
+        "visit_date": "2026-12-13",
+        "slot": "10:00-13:00"
+      },
+      "related_message": null
+    },
+    {
+      "message_id": "m20",
+      "received": "2026-12-11T14:25:00+05:30",
+      "ticket": "SR-40093",
+      "action": "review",
+      "route": "Service Quality",
+      "priority": "high",
+      "reason": "Investigate the conduct and payment allegation against the service record.",
+      "draft": null,
+      "evidence": null,
+      "related_message": null
+    },
+    {
+      "message_id": "m21",
+      "received": "2026-12-11T15:01:00+05:30",
+      "ticket": "SR-40160",
+      "action": "review",
+      "route": "Service Desk",
+      "priority": "normal",
+      "reason": "The exact ticket is missing from the export. Look it up in the live system.",
+      "draft": null,
+      "evidence": null,
+      "related_message": null
+    },
+    {
+      "message_id": "m22",
+      "received": "2026-12-11T15:30:00+05:30",
+      "ticket": "SR-40099",
+      "action": "follow_up",
+      "route": "Service Desk",
+      "priority": "normal",
+      "reason": "Review the earlier message and confirm the sender and thread before combining replies.",
+      "draft": null,
+      "evidence": null,
+      "related_message": "m12"
+    },
+    {
+      "message_id": "m23",
+      "received": "2026-12-11T16:12:00+05:30",
+      "ticket": null,
+      "action": "review",
+      "route": "Installations",
+      "priority": "normal",
+      "reason": "Use the installation booking guide and verify any retailer-specific requirements.",
+      "draft": null,
+      "evidence": null,
+      "related_message": null
+    },
+    {
+      "message_id": "m24",
+      "received": "2026-12-11T16:40:00+05:30",
+      "ticket": "SR-40133",
+      "action": "draft",
+      "route": "Service Desk",
+      "priority": "normal",
+      "reason": "Verify the sender owns this ticket and check the live record before using the draft.",
+      "draft": "Namaste, hamare service record mein visit 14 December 2026 ko 14:00–17:00 ke liye darj hai.",
+      "evidence": {
+        "exported_at": "2026-12-11T07:00:00+05:30",
+        "status": "scheduled",
+        "visit_date": "2026-12-14",
+        "slot": "14:00-17:00"
+      },
+      "related_message": null
+    }
+  ]
+}

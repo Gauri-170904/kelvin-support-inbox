@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review the triage decisions for Kelvin Home Appliances' sample support inbox.">
+  <title>Support review queue | Kelvin Home Appliances</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 16px/1.5 system-ui, sans-serif;
+      --ink: #20322b;
+      --muted: #576660;
+      --line: #d8e0d8;
+      --paper: #fffefa;
+      --pine: #183a2d;
+      --green-wash: #e5eee6;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: #f4f5ef; color: var(--ink); }
+    h1, h2, h3, p, dl, dd { margin: 0; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2px solid #22724e; outline-offset: 3px; }
+    .masthead { background: var(--pine); color: #fbf9ef; }
+    .masthead > div, main { width: min(1260px, calc(100% - 3rem)); margin: 0 auto; }
+    .masthead > div { display: flex; align-items: center; gap: .75rem; padding: .85rem 0; }
+    .mark { display: grid; place-items: center; border: 1px solid #bbd5bd; border-radius: .5rem; width: 2rem; height: 2rem; font: 1.15rem Georgia, serif; }
+    .company { font-weight: 600; font-size: .94rem; }
+    main { padding: 2.25rem 0 3rem; }
+    .intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 2rem; margin-bottom: 1.35rem; }
+    h1 { font: 500 clamp(2.25rem, 5vw, 3.55rem)/1 Georgia, serif; letter-spacing: -.045em; margin-bottom: .55rem; }
+    .muted, .meta { color: var(--muted); }
+    .meta { font-size: .82rem; }
+    .summary { background: var(--paper); border: 1px solid var(--line); border-radius: .9rem; padding: 1rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .filter { background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 2rem; padding: .4rem .75rem; font-size: .88rem; }
+    .filter[aria-pressed="true"] { background: var(--pine); color: #fff; border-color: var(--pine); }
+    .filter:hover:not([aria-pressed="true"]) { background: var(--green-wash); }
+    .filter-count { margin-left: .35rem; font-variant-numeric: tabular-nums; }
+    .workspace { display: grid; grid-template-columns: minmax(18rem, .9fr) minmax(0, 1.35fr); align-items: start; gap: 1rem; margin-top: 1rem; }
+    .inbox, .detail { background: var(--paper); border: 1px solid var(--line); border-radius: .9rem; }
+    .inbox-top, .detail { padding: 1.25rem; }
+    .inbox-top { border-bottom: 1px solid var(--line); }
+    .inbox-top h2 { font-size: 1rem; margin: 0 0 .75rem; }
+    input { width: 100%; border: 1px solid #aab8af; background: #fff; color: var(--ink); border-radius: .5rem; padding: .5rem .65rem; font-size: .88rem; }
+    #result-count { margin-top: .55rem; }
+    .messages { list-style: none; margin: 0; padding: .4rem .55rem; max-height: 34rem; overflow: auto; }
+    .message { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .62rem .75rem; text-align: left; color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: .55rem; }
+    .message:hover { background: #f1f4ee; }
+    .message[aria-pressed="true"] { background: var(--green-wash); border-color: #c8d9c9; }
+    .message-name { display: block; font-weight: 650; font-size: .9rem; }
+    .message small { display: block; }
+    .badge { align-self: center; white-space: nowrap; font-size: .74rem; font-weight: 650; color: #294635; background: #e2eee5; border-radius: 2rem; padding: .24rem .55rem; }
+    .badge.review { background: #eee9d9; color: #664910; }
+    .badge.urgent { background: #f8e3dd; color: #862d22; }
+    .badge.follow_up, .badge.route { background: #e8ecf3; color: #354768; }
+    .detail { min-height: 24rem; position: sticky; top: 1rem; }
+    .detail-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .detail h2 { font: 500 2rem/1.15 Georgia, serif; }
+    .detail h3 { font-size: .96rem; margin: 1.15rem 0 .35rem; }
+    .detail dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; row-gap: .7rem; margin: .95rem 0; padding: .9rem 0; border-block: 1px solid var(--line); }
+    .detail dt { color: var(--muted); font-size: .75rem; }
+    .detail dd { overflow-wrap: anywhere; font-size: .9rem; font-weight: 550; }
+    .draft { margin-top: 1rem; background: #f0f5ed; border: 1px solid #d8e3d5; border-radius: .6rem; padding: 1rem; }
+    .draft h3 { margin: 0 0 .45rem; }
+    .error { margin-bottom: 1rem; color: #862d22; }
+    @media (max-width: 720px) {
+      .masthead > div, main { width: calc(100% - 1.5rem); }
+      .workspace { grid-template-columns: 1fr; }
+      .messages { max-height: 16rem; }
+      .detail { position: static; min-height: auto; }
+    }
+  </style>
+  <script src="review.js" defer></script>
+</head>
+<body>
+  <header class="masthead"><div><span class="mark" aria-hidden="true">K</span><span class="company">Kelvin Home Appliances</span></div></header>
+  <main>
+    <div class="intro">
+      <div><h1>Support review queue</h1><p class="muted">Sample inbox · Drafts require agent approval</p></div>
+      <p id="snapshot" class="meta"></p>
+    </div>
+    <p id="load-error" class="error" role="alert" hidden></p>
+    <noscript><p>Enable JavaScript to view the queue or open <a href="queue.json">the JSON output</a>.</p></noscript>
+    <div class="summary" id="queue-controls" hidden><div id="filters" class="filters" role="group" aria-label="Filter by action"></div></div>
+    <div class="workspace" id="workspace" hidden>
+      <section class="inbox" aria-labelledby="messages-heading">
+        <div class="inbox-top">
+          <h2 id="messages-heading">Messages</h2>
+          <input id="search" type="search" aria-label="Search by message, ticket, or team" placeholder="Search by message, ticket, or team">
+          <p id="result-count" class="meta" role="status"></p>
+        </div>
+        <ul id="messages" class="messages"></ul>
+      </section>
+      <section id="detail" class="detail" aria-label="Selected message"></section>
+    </div>
+  </main>
+</body>
+</html>
